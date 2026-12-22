@@ -36,12 +36,12 @@ Replace only the price paragraph inside the listing card.
 Replace only the price paragraph on the Show page.
 
 ```html
-<p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(foundListing.price) %></p>
+<p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(listing.price) %></p>
 ```
 
 Keep the value in the Edit number input unformatted.
 
-## 🎓 You Do: Check both prices
+#### Check your work
 
 <!-- Screenshot: 13-formatted-currency.png — Index and Show prices with thousands separators and three decimal places. -->
 
