@@ -10,7 +10,26 @@ Favorites should help users find properties they want to see again.
 
 <!-- Screenshot: 09-favorites-dashboard.png — Dashboard showing clickable favorite property addresses for one signed-in user. -->
 
-## 1. Update the View
+## 1. Connect the Data
+
+In `controllers/auth.js`, import the Listing model.
+
+```javascript
+const Listing = require('../models/listing')
+```
+
+Update `showDashboard`:
+
+```javascript
+const showDashboard = async (req, res) => {
+    const favoriteListings = await Listing.find({ favoritedByUsers: req.session.user._id })
+    res.render('dashboard.ejs', { favoriteListings: favoriteListings })
+}
+```
+
+When we query an array field with a value, MongoDB can find documents whose array contains that value. Our existing Dashboard route already uses `isSignedIn`, so we do not need a new route.
+
+## 2. Update the View
 
 In `views/dashboard.ejs`, keep the Dashboard heading and replace the existing paragraph.
 
@@ -26,24 +45,6 @@ In `views/dashboard.ejs`, keep the Dashboard heading and replace the existing pa
 </ul>
 ```
 
-## 2. Connect the Data
-
-In `controllers/auth.js`, import the Listing model.
-
-```javascript
-const Listing = require('../models/listing')
-```
-
-Replace `showDashboard`:
-
-```javascript
-const showDashboard = async (req, res) => {
-    const favoriteListings = await Listing.find({ favoritedByUsers: req.session.user._id })
-    res.render('dashboard.ejs', { favoriteListings: favoriteListings })
-}
-```
-
-When we query an array field with a value, MongoDB can find documents whose array contains that value. Our existing Dashboard route already uses `isSignedIn`, so we do not need a new route.
 
 #### Check your work
 
