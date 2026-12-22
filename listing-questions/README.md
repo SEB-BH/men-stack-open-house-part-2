@@ -21,13 +21,13 @@ Below the favorites section in `views/listings/show.ejs`, add:
     <h2>Questions</h2>
     <p>Questions will appear here.</p>
 
-    <% if (user && foundListing.owner) { %>
-        <form action="/listings/<%= foundListing._id %>/questions" method="POST">
+    <% if (user && listing.owner) { %>
+        <form action="/listings/<%= listing._id %>/questions" method="POST">
             <label for="text">Ask a question</label>
             <textarea id="text" name="text" rows="3" required></textarea>
             <button type="submit">Post Question</button>
         </form>
-    <% } else if (!foundListing.owner) { %>
+    <% } else if (!listing.owner) { %>
         <p>This listing needs an owner before questions can be posted.</p>
     <% } else { %>
         <p><a href="/auth/signin">Sign in</a> to ask a question.</p>
@@ -77,18 +77,16 @@ const Listing = require('../models/listing')
 const create = async (req, res) => {
     const foundListing = await Listing.findById(req.params.listingId)
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
 
     if (!foundListing.owner) {
-        return res.status(400).render('error.ejs', { message: 'This listing needs an owner first.' })
+        return res.render('error.ejs', { message: 'This listing needs an owner first.' })
     }
 
-    const questionData = {}
-    questionData.text = req.body.text
-    questionData.author = req.session.user._id
+    req.body.author = req.session.user._id
 
-    foundListing.questions.push(questionData)
+    foundListing.questions.push(req.body)
     await foundListing.save()
     res.redirect(`/listings/${req.params.listingId}`)
 }
@@ -123,10 +121,10 @@ app.post('/listings/:listingId/questions', isSignedIn, questionsCtrl.create)
 Replace the temporary Questions paragraph with the following loop:
 
 ```html
-<% if (foundListing.questions.length === 0) { %>
+<% if (listing.questions.length === 0) { %>
     <p>No questions yet.</p>
 <% } %>
-<% foundListing.questions.forEach((question) => { %>
+<% listing.questions.forEach((question) => { %>
     <article class="question">
         <p><%= question.text %></p>
         <% if (question.author) { %>
@@ -167,12 +165,12 @@ Give question articles a background, padding, and space between them.
 </details>
 <br>
 
-## 🎓 You Do: Test questions
+#### Check your work
 
 <!-- Screenshot: 12-compass-questions.png — Compass expanded questions array showing text, embedded _id, and author ObjectId. -->
 
-- Sign in as Sara and ask a question on Fatima's listing.
-- Sign in as Fatima and read the question.
+- Sign in as a different user and ask a question on your listing.
+- Sign in as yourself and read the question.
 - Ask another question and check both authors.
 - Open Compass and expand the questions array.
 - Sign out. You should still see questions, but not the form.

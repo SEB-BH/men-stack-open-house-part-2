@@ -46,11 +46,11 @@ A document can use both techniques at once. Our Question will be embedded, but i
 
 Each Listing contains zero or more Question subdocuments. A Question belongs to that Listing and has one User author. A user can write many questions. For this simple app, questions do not need their own collection.
 
-## 🎓 You Do: Decide
+<!-- ## 🎓 You Do: Decide
 
 Discuss how you would store:
 - Several phone numbers belonging to one contact.
 - A customer linked to many appointments at a clinic.
 - Hundreds of thousands of comments on a popular post.
 
-There may be several valid choices. Explain your reasons in terms of how the data is used.
+There may be several valid choices. Explain your reasons in terms of how the data is used. -->
