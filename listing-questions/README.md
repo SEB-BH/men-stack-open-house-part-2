@@ -8,7 +8,33 @@
 
 A listing can have many questions. Users can read questions, and signed-in users can ask them.
 
-## 1. Prepare the Show page
+## 1. Make the Question schema
+
+Inside `models/listing.js`, below the mongoose import but above the listing schema, add:
+
+```javascript
+const questionSchema = new mongoose.Schema({
+    text: {
+        type: String,
+        required: true
+    },
+    author: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    }
+}, { timestamps: true })
+```
+
+Add this field inside the existing listing schema after favorites:
+
+```javascript
+questions: [questionSchema]
+```
+
+We created a schema, not a separate Mongoose model. Each Question is a subdocument inside a Listing. The text is embedded, and the author is a reference to a User.
+
+## 2. Prepare the Show page
 
 <!-- Screenshot: 10-ask-question-form.png — Show page with Questions heading, question input and Post Question button. -->
 
@@ -39,31 +65,7 @@ The form reuses our existing form and button styles. We ask for the question tex
 
 We use a temporary paragraph before connecting the questions array. An old listing without an owner cannot accept questions until the owner is assigned.
 
-## 2. Make the Question schema
 
-Inside `models/listing.js`, below the mongoose import but above the listing schema, add:
-
-```javascript
-const questionSchema = new mongoose.Schema({
-    text: {
-        type: String,
-        required: true
-    },
-    author: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-        required: true
-    }
-}, { timestamps: true })
-```
-
-Add this field inside the existing listing schema after favorites:
-
-```javascript
-questions: [questionSchema]
-```
-
-We created a schema, not a separate Mongoose model. Each Question is a subdocument inside a Listing. The text is embedded, and the author is a reference to a User.
 
 ## 3. Save a question
 

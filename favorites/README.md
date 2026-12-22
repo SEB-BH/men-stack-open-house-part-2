@@ -144,7 +144,7 @@ Notice that we don't need to send the User ID through the form. Our server alrea
 
 We now have everything we need to update the listing.
 
-### Introducing `$addToSet`
+### Introducing `addToSet`
 
 In JavaScript, we can use `.push()` to add an item to an array.
 
@@ -189,7 +189,7 @@ We can now successfully favorite a listing!
 
 We need a way for users to change their minds.
 
-Below our Add to Favorites form, inside the same signed-in user condition, add a second form:
+Above our Add to Favorites form, inside the same signed-in user condition, add a second form:
 
 ```html
 <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
