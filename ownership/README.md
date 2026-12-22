@@ -20,7 +20,7 @@ owner: {
 
 | Property | What it means |
 | --- | --- |
-| `type` | An ObjectId stores the same kind of ID as a MongoDB document. |
+| `type: mongoose.Schema.Types.ObjectId,` | An ObjectId stores the ID of a MongoDB document. |
 | `ref: 'User'` | Tells Mongoose which model the ID references. |
 | `required: true` | A new listing must have an owner. |
 
@@ -28,15 +28,18 @@ owner: {
 
 ### Connect the Data
 
+Every time a `Listing` is created, we must manually ADD the currently logged in user's ID to the object we're posting to the database (`req.body`)
+
 In the `create` function in `controllers/listings.js`, add this line just before `Listing.create()`.
 
 ```javascript
-listingData.owner = req.session.user._id
+req.body.owner = req.session.user._id
 ```
+
+**Why the session?** The session belongs to the _logged in user_.
 
 We can read this session because the Create route already uses `isSignedIn`.
 
-**Why the session?** The browser should not be allowed to choose which user's ID owns the listing. Do not add an owner input to New or Edit. Leave the owner out of the Update data object.
 
 ### Test your work
 
@@ -44,7 +47,7 @@ We can read this session because the Create route already uses `isSignedIn`.
 
 Sign in and create a **new** listing. In Compass, confirm it contains an owner ObjectId. Compare it to the User's `_id`.
 
-Old listings will not automatically get an owner. Keep them read-only for now, or assign a known creator's actual ObjectId using Compass. Do not assign a listing to a random user. Use new, owned listings for the next tests.
+Old listings will not automatically get an owner. **It is best to delete any old listings which do not have an owner.** Use new, owned listings for the next tests.
 
 ## 3. Display the owner's username
 

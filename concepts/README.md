@@ -31,9 +31,7 @@ This is a **one-to-many relationship**. On the diagram, `1` means exactly one, a
 
 If you know SQL, an owner reference is similar to a foreign key. MongoDB does not automatically enforce the existence of a related document like a SQL foreign key constraint can.
 
-Let's use our Open House application as an example.
-
-## **In MongoDB**
+### Let's use our Open House application as an example
 
 Imagine we have a `User` document:
 
