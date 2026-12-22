@@ -142,4 +142,14 @@ app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite
 
 Both routes use `isSignedIn`. They can only change the favorite belonging to that signed-in user.
 
+#### Check your work
+
+Test favorites
+
+- Sign in and add a listing to favorites. Check the count and button.
+- Remove it. Check the count and button again.
+- Favorite the same listing from two different accounts. Open Compass to see both IDs.
+- Send the favorite POST again for the same account. The same ID should not appear twice.
+- Sign out. The count remains visible but the buttons are replaced by Sign In.
+
 Commit your work.
