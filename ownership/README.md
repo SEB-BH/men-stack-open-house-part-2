@@ -80,17 +80,19 @@ In `views/listings/show.ejs`, underneath the price, add:
 <!-- Screenshot: 03-owner-actions.png — Owner viewing their own Show page with Edit and Delete buttons. -->
 <!-- Screenshot: 04-other-user-actions.png — Second signed-in user viewing the same listing without Edit/Delete. -->
 
+Try logging in as a different user - can you edit and delete a listing that doesn't belong to you?  We'll solve that problem on both the client side and server side by 1) hiding the edit and delete buttons from users who do not own the listing and 2) putting some logic in our controller which checks if the logged in user owns the listing before committing any changes to the database.
+
 ### Update the View
 
 On the Show page, change the condition around `.actions` from `if (user)` to:
 
 ```html
-<% if (user && foundListing.owner && foundListing.owner._id.equals(user._id)) { %>
+<% if (user && listing.owner && listing.owner._id.equals(user._id)) { %>
 ```
 
 Keep the action div and the closing EJS tag as they are.
 
-`user` must exist, `foundListing.owner` must exist, and the owner's ID must equal the signed-in user's ID. We use `equals()` because MongoDB IDs are objects and the session may contain the ID as a string.
+`user` must exist, `listing.owner` must exist, and the owner's ID must equal the signed-in user's ID. We use `equals()` because MongoDB IDs are objects and the session may contain the ID as a string.
 
 ### Optional: add a badge
 
@@ -100,7 +102,7 @@ Display a Your listing label when the user is the owner.
 <summary><strong>💡 Suggested badge</strong></summary>
 
 <p><strong>views/listings/show.ejs – after the owner information</strong></p>
-<pre><code class="language-html">&lt;% if (user &amp;&amp; foundListing.owner &amp;&amp; foundListing.owner._id.equals(user._id)) { %&gt;
+<pre><code class="language-html">&lt;% if (user &amp;&amp; listing.owner &amp;&amp; listing.owner._id.equals(user._id)) { %&gt;
     &lt;p&gt;&lt;span class="badge"&gt;Your listing&lt;/span&gt;&lt;/p&gt;
 &lt;% } %&gt;</code></pre>
 
