@@ -44,15 +44,15 @@ Mongoose creates an empty array by default.
 
 ## 3. Create an Add to Favorites button
 
-Let's start by building the interface.
+Let's start by building the interface.  We want to **display how many total users have favorited the listing** and we want a button which will make a **POST** request.  Since `<a>` tags only make GET requests, we'll have to make a form with just a button in it, simliar to delete.
 
 In `views/listings/show.ejs`, after the owner actions, add:
 
 ```html
-<p><%= listing.favoritedByUsers.length %> favorites</p>
+<p>0 favorites</p>
 
 <% if (user) { %>
-    <form action="/listings/<%= listing._id %>/favorites" method="POST">
+    <form action="" method="POST">
         <button type="submit">Add to Favorites</button>
     </form>
 <% } else { %>
@@ -60,19 +60,18 @@ In `views/listings/show.ejs`, after the owner actions, add:
 <% } %>
 ```
 
-We are using `.length` to display how many User IDs are stored in the favorites array.
+This button does not render a new page, so we only need one route and one controller function - that controller function will need to push the signed-in users's id into the favorites array of the specific listing.  We will get the user's id from the session middleware, but we also need the listing ID in our form's action so that our server knows **which listing** the user wants to favorite.  That means our route's path will look something like this:
 
-We also need the listing ID in our form's action so that our server knows **which listing** the user wants to favorite.
+```js
+/listings/:listingId/favorites
+```
 
-### Check your work
+Let's add this path to our `action` and create a matching route and controller function!
 
-Visit a listing's Show page.
+```js
+<form action="/listings/<%= listing._id %>/favorites" method="POST">
+```
 
-- Can you see the favorites count?
-- Can you see the button when signed in?
-- What happens when you click the button?
-
-Our button sends a request, but we haven't created a route to handle that request yet!
 
 ## 4. Connect the button to a controller
 
@@ -128,8 +127,6 @@ const favorite = (req, res) => {
 }
 ```
 
-### Check your work
-
 Click **Add to Favorites** again and check your terminal.
 
 You should see two IDs.
@@ -151,7 +148,7 @@ We now have everything we need to update the listing.
 
 In JavaScript, we can use `.push()` to add an item to an array.
 
-MongoDB has an update operator called `$addToSet` that also adds an item to an array, but with one important difference: it only adds the item if it is not already present.
+MongoDB has an update operator called `addToSet` that also adds an item to an array, but with one important difference: it only adds the item if it is not already present.
 
 Why is this useful?
 
@@ -161,18 +158,15 @@ Replace our temporary controller with:
 
 ```javascript
 const favorite = async (req, res) => {
-    const foundListing = await Listing.findByIdAndUpdate(
-        req.params.listingId,
-        {
-            $addToSet: {
-                favoritedByUsers: req.session.user._id
-            }
-        }
-    )
+    const foundListing = await Listing.findById(req.params.listingId)
 
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
+
+    foundListing.favoritedByUsers.addToSet(req.session.user._id)
+
+    await foundListing.save()
 
     res.redirect(`/listings/${req.params.listingId}`)
 }
@@ -186,14 +180,6 @@ Let's break down what happens:
 4. Redirect the user back to the Show page.
 
 Redirecting allows the Show controller to retrieve the updated listing, so our favorites count will reflect the change.
-
-### Check your work
-
-- Click **Add to Favorites**.
-- Has the favorites count increased?
-- Open MongoDB Compass and examine the listing document.
-- Can you find your User ID inside the `favoritedByUsers` array?
-- Click the button again. Does the count increase?
 
 <!-- Instructor: Pause here to demonstrate how the array changes in Compass and why clicking the button twice does not create a duplicate ID. -->
 
@@ -247,31 +233,28 @@ You should see:
 
 ## 9. Remove the user from the favorites array
 
-### Introducing `$pull`
+### Introducing `pull`
 
-MongoDB's `$pull` operator removes matching items from an array.
+MongoDB's `pull` operator removes matching items from an array.
 
 | Operator | Purpose |
 | --- | --- |
-| `$addToSet` | Add a value without creating duplicates |
-| `$pull` | Remove matching values |
+| `addToSet` | Add a value without creating duplicates |
+| `pull` | Remove matching values |
 
 Replace the temporary `unfavorite` controller:
 
 ```javascript
 const unfavorite = async (req, res) => {
-    const foundListing = await Listing.findByIdAndUpdate(
-        req.params.listingId,
-        {
-            $pull: {
-                favoritedByUsers: req.session.user._id
-            }
-        }
-    )
+    const foundListing = await Listing.findById(req.params.listingId)
 
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
+
+    foundListing.favoritedByUsers.pull(req.session.user._id)
+
+    await foundListing.save()
 
     res.redirect(`/listings/${req.params.listingId}`)
 }
@@ -281,16 +264,7 @@ Notice how similar our two controller functions are.
 
 The main difference is the MongoDB operator we are using to update our array.
 
-### Check your work
-
-- Favorite a listing.
-- Remove the listing from your favorites.
-- Check that the count decreases.
-- Examine the document in MongoDB Compass.
-
-The listing and user documents should still exist. We have only removed the reference to the user from the array.
-
-## 10. Determine if the user has favorited the listing
+## **10. Determine if the user has favorited the listing**
 
 Our feature works, but we have a small problem with our interface. Both buttons are always visible!
 
@@ -307,49 +281,32 @@ Let's do this inside our existing `show` controller, after the missing-listing c
 
 Start by creating a boolean:
 
-```javascript
+```js
 let userHasFavorited = false
 ```
 
-We will assume the user has not favorited the listing until we find evidence that they have.
+Next, if the user is signed in, use `.includes()` to check whether their ID is in the array:
 
-Next, check whether the user is signed in and loop through the array:
-
-```javascript
+```js
 if (req.session.user) {
-    foundListing.favoritedByUsers.forEach((userId) => {
-        console.log(userId)
-    })
+    userHasFavorited = foundListing.favoritedByUsers.includes(req.session.user._id)
 }
 ```
 
-### Check your work
+Remember that `.includes()` returns a boolean:
 
-Favorite a listing and check your terminal.
+- `true` if the user's ID is in the array.
+- `false` if the user's ID is not in the array.
 
-We should be able to see each User ID stored in the favorites array.
+We store this result in `userHasFavorited` so that we can later use it to determine which button to display.
 
-Now, instead of just logging each ID, let's compare it to the signed-in user's ID:
+> 💡 Mongoose arrays support `.includes()` when comparing ObjectIds with their string equivalents.
 
-```javascript
-if (req.session.user) {
-    foundListing.favoritedByUsers.forEach((userId) => {
-        if (userId.equals(req.session.user._id)) {
-            userHasFavorited = true
-        }
-    })
-}
-```
+### **Check your work**
 
-We use `.equals()` to compare a MongoDB ObjectId with another ID.
+Add a temporary console log below the `if` statement:
 
-If we find a match, we change `userHasFavorited` to `true`.
-
-### Check your work
-
-Add a temporary console log after the loop:
-
-```javascript
+```js
 console.log(userHasFavorited)
 ```
 
@@ -357,7 +314,7 @@ Favorite and unfavorite the listing. Confirm that the value changes between `tru
 
 ## 11. Conditionally display the correct button
 
-Now that our controller knows whether the user has favorited the listing, we need to share that information with our EJS view.
+Now that our controller knows whether the user has favorited the listing, we need to share that information with our EJS view.  Let's also make our page reflect the actual number of favorites.
 
 Update the render line in the `show` controller:
 
