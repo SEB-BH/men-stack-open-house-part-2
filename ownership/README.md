@@ -146,7 +146,7 @@ In `edit`, `update`, and `deleteListing`, add the above immediately after the ex
     if (!foundListing.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
-    res.render('listings/edit.ejs', { foundListing })
+    res.render('listings/edit.ejs', { listing: foundListing })
 }</code></pre>
 
 </details>

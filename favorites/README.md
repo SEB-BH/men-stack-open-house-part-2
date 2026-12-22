@@ -34,32 +34,6 @@ Mongoose creates an empty array by default. Each entry can reference a User.
 <!-- Screenshot: 06-favorite-button.png — Show page before favoriting, with a count and Add to Favorites button. -->
 <!-- Screenshot: 07-unfavorite-button.png — Same page after favoriting, with updated count and Remove from Favorites button. -->
 
-### Update the View
-
-In Show, after the owner actions, add a favorite count and the buttons. Do not refresh the page until the next steps are finished.
-
-```html
-<p><span class="badge"><%= foundListing.favoritedByUsers.length %> favorites</span></p>
-
-<% if (user) { %>
-    <% if (userHasFavorited) { %>
-        <form action="/listings/<%= foundListing._id %>/favorites?_method=DELETE" method="POST">
-            <button type="submit">Remove from Favorites</button>
-        </form>
-    <% } else { %>
-        <form action="/listings/<%= foundListing._id %>/favorites" method="POST">
-            <button type="submit">Add to Favorites</button>
-        </form>
-    <% } %>
-<% } else { %>
-    <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
-<% } %>
-```
-
-A guest sees the count and a Sign In link. A signed-in user sees a different button depending on the boolean `userHasFavorited`. The forms use the listing ID in the URL. The user ID will come from the session.
-
-The badge class is optional. If you did not style it in Ownership, the count still displays as plain text.
-
 ### Connect the Data
 
 Inside the existing `show` controller, after the missing-listing check:
@@ -83,8 +57,36 @@ let userHasFavorited = false
 Replace the render line so the view receives the boolean:
 
 ```javascript
-res.render('listings/show.ejs', { foundListing, userHasFavorited })
+res.render('listings/show.ejs', { listing: foundListing, userHasFavorited })
 ```
+
+
+### Update the View
+
+In Show, after the owner actions, add a favorite count and the buttons. 
+
+```html
+<p><span class="badge"><%= listing.favoritedByUsers.length %> favorites</span></p>
+
+<% if (user) { %>
+    <% if (userHasFavorited) { %>
+        <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
+            <button type="submit">Remove from Favorites</button>
+        </form>
+    <% } else { %>
+        <form action="/listings/<%= listing._id %>/favorites" method="POST">
+            <button type="submit">Add to Favorites</button>
+        </form>
+    <% } %>
+<% } else { %>
+    <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
+<% } %>
+```
+
+A guest sees the count and a Sign In link. A signed-in user sees a different button depending on the boolean `userHasFavorited`. The forms use the listing ID in the URL. The user ID will come from the session.
+
+The badge class is optional. If you did not style it in Ownership, the count still displays as plain text.
+
 
 ## 4. Add the Favorite action
 
@@ -96,7 +98,7 @@ const favorite = async (req, res) => {
         $addToSet: { favoritedByUsers: req.session.user._id }
     })
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     res.redirect(`/listings/${req.params.listingId}`)
 }
@@ -122,7 +124,7 @@ const unfavorite = async (req, res) => {
         $pull: { favoritedByUsers: req.session.user._id }
     })
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     res.redirect(`/listings/${req.params.listingId}`)
 }
@@ -140,12 +142,4 @@ app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite
 
 Both routes use `isSignedIn`. They can only change the favorite belonging to that signed-in user.
 
-## 🎓 You Do: Test favorites
-
-<!-- Screenshot: 08-favorite-ids.png — Compass showing favoritedByUsers with two distinct ObjectIds from two accounts. -->
-
-- Sign in and add a listing to favorites. Check the count and button.
-- Remove it. Check the count and button again.
-- Favorite the same listing from two different accounts. Open Compass to see both IDs.
-- Send the favorite POST again for the same account. The same ID should not appear twice.
-- Sign out. The count remains visible but the buttons are replaced by Sign In.
+Commit your work.
