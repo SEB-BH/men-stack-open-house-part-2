@@ -8,8 +8,11 @@
 
 Open the **same Open House application** from Part I. Do not clone the auth template again.
 
-If you did not complete Part I, ask your instructor for the completed Part I solution code. Use your own `.env` values and install dependencies if needed.
+If you did not complete Part I, clone the completed Part I solution code which is linked on the [main page](../README.md). Follow the instructions in the template's README for setup. Use your own `.env` values and install dependencies.
+
 <!-- Instructor: insert a link to the completed Part I solution repository here. -->
+
+### Start your application
 
 ```bash
 nodemon server.js
@@ -24,7 +27,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - [ ] I can create, update and delete listings when signed in.
 - [ ] I cannot open New or Edit when signed out.
 - [ ] I have a Listing model and a User model in the same database.
-- [ ] I have `views/error.ejs` and `views/404.ejs`.
+- [ ] I have `views/error.ejs`.
 - [ ] My listing routes are above the `/*splat` route.
 
 Keep your existing styles. The optional logo, favicon, gradient and spinner are not required.
