@@ -350,6 +350,8 @@ We are making two decisions:
 1. Is the user signed in?
 2. Has the user already favorited this listing?
 
+We are also using `.length` to display how many User IDs are stored in the favorites array.
+
 <!-- Screenshot: 06-favorite-button.png — Show page before favoriting. -->
 <!-- Screenshot: 07-unfavorite-button.png — Show page after favoriting. -->
 
