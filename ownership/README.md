@@ -53,15 +53,9 @@ Old listings will not automatically get an owner. **It is best to delete any old
 
 <!-- Screenshot: 02-listed-by.png — Show page displaying the owner username below the property info. -->
 
-### Update the View
-
-In `views/listings/show.ejs`, underneath the price, add:
-
-```html
-<p>Listed by <%= listing.owner.username %></p>
-```
-
 ### Connect the Data
+
+Now that our `Listings` are being saved with an `owner` we can display that owner on the show page.  However, the database stores only the owner's ID. Mongoose's `populate()` finds the User document so the view can display its username.
 
 Change the first line inside the `show` controller:
 
@@ -69,9 +63,15 @@ Change the first line inside the `show` controller:
 const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username')
 ```
 
-The database stores only the owner's ID. Mongoose's `populate()` finds the User document so the view can display its username.
-
 We ask for the username (and the ID is included by default). We do not need the user's password.
+
+### Update the View
+
+In `views/listings/show.ejs`, underneath the price, add:
+
+```html
+<p>Listed by <%= listing.owner.username %></p>
+```
 
 **Check:** Open a listing. It should show who listed the property. In Compass the owner field is still just an ObjectId.
 
