@@ -1,0 +1,235 @@
+{
+  "org": {
+    "friendlyName": "Modular Curriculum All Courses",
+    "name": "modular-curriculum-all-courses"
+  },
+  "repo": {
+    "friendlyName": "Open House II — Data Relationships",
+    "name": "men-stack-open-house-part-2",
+    "type": "Lesson",
+    "about": "Continue the same Open House application. Connect listings to users, protect listing ownership, add favorites, embed questions and format BHD prices.",
+    "starterCode": "",
+    "solutionCode": "",
+    "deployedSite": ""
+  },
+  "courses": [
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "Resume the Part I application",
+          "learningObjective": "verify that the Part I application is ready for data relationships.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Concepts: ERDs and References",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "Understand document IDs and one-to-many relationships",
+          "learningObjective": "describe relationships between User and Listing using an ERD.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Ownership",
+          "dirName": "ownership",
+          "type": "Content",
+          "skill": "Add a User reference, populate it and enforce owner-only actions",
+          "learningObjective": "connect listings to owners and protect ownership on the server.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Favorites",
+          "dirName": "favorites",
+          "type": "Content",
+          "skill": "Represent many-to-many relationships and update reference arrays",
+          "learningObjective": "add and remove a listing from favorites.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Favorite Listings on the Dashboard",
+          "dirName": "favorite-dashboard",
+          "type": "Content",
+          "skill": "Query a reference array and render results",
+          "learningObjective": "show the listings favorited by the current user.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Embedding vs. Referencing",
+          "dirName": "embedded-relationships",
+          "type": "Content",
+          "skill": "Compare embedded and referenced data",
+          "learningObjective": "decide when to embed or reference related data.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Questions on Listings",
+          "dirName": "listing-questions",
+          "type": "Content",
+          "skill": "Embed questions and reference their authors",
+          "learningObjective": "create and display questions inside a Listing document.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Formatting Currency",
+          "dirName": "formatting-currency",
+          "type": "Content",
+          "skill": "Format BHD prices without changing the database",
+          "learningObjective": "display consistent BHD prices in the views.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": true,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    },
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "Resume the Part I application",
+          "learningObjective": "verify that the Part I application is ready for data relationships.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Concepts: ERDs and References",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "Understand document IDs and one-to-many relationships",
+          "learningObjective": "describe relationships between User and Listing using an ERD.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Ownership",
+          "dirName": "ownership",
+          "type": "Content",
+          "skill": "Add a User reference, populate it and enforce owner-only actions",
+          "learningObjective": "connect listings to owners and protect ownership on the server.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Favorites",
+          "dirName": "favorites",
+          "type": "Content",
+          "skill": "Represent many-to-many relationships and update reference arrays",
+          "learningObjective": "add and remove a listing from favorites.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Favorite Listings on the Dashboard",
+          "dirName": "favorite-dashboard",
+          "type": "Content",
+          "skill": "Query a reference array and render results",
+          "learningObjective": "show the listings favorited by the current user.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Embedding vs. Referencing",
+          "dirName": "embedded-relationships",
+          "type": "Content",
+          "skill": "Compare embedded and referenced data",
+          "learningObjective": "decide when to embed or reference related data.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Questions on Listings",
+          "dirName": "listing-questions",
+          "type": "Content",
+          "skill": "Embed questions and reference their authors",
+          "learningObjective": "create and display questions inside a Listing document.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Formatting Currency",
+          "dirName": "formatting-currency",
+          "type": "Content",
+          "skill": "Format BHD prices without changing the database",
+          "learningObjective": "display consistent BHD prices in the views.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": true,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    }
+  ]
+}

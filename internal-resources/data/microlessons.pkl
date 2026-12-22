@@ -1,0 +1,57 @@
+import "https://pages.git.generalassemb.ly/modular-curriculum-all-courses/universal-resources-internal/static/v2/pkl/template.pkl" as Template
+
+lesson1 = new Template.Microlesson {
+  friendlyName = "Setup"
+  dirName = "setup"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson2 = new Template.Microlesson {
+  friendlyName = "Concepts: ERDs and References"
+  dirName = "concepts"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson3 = new Template.Microlesson {
+  friendlyName = "Ownership"
+  dirName = "ownership"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson4 = new Template.Microlesson {
+  friendlyName = "Favorites"
+  dirName = "favorites"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson5 = new Template.Microlesson {
+  friendlyName = "Favorite Listings on the Dashboard"
+  dirName = "favorite-dashboard"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson6 = new Template.Microlesson {
+  friendlyName = "Embedding vs. Referencing"
+  dirName = "embedded-relationships"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson7 = new Template.Microlesson {
+  friendlyName = "Questions on Listings"
+  dirName = "listing-questions"
+  type = "Content"
+  videoUrl = ""
+}
+
+lesson8 = new Template.Microlesson {
+  friendlyName = "Formatting Currency"
+  dirName = "formatting-currency"
+  type = "Content"
+  videoUrl = ""
+}
