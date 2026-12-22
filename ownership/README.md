@@ -58,11 +58,7 @@ Old listings will not automatically get an owner. **It is best to delete any old
 In `views/listings/show.ejs`, underneath the price, add:
 
 ```html
-<% if (foundListing.owner) { %>
-    <p>Listed by <%= foundListing.owner.username %></p>
-<% } else { %>
-    <p>Owner not assigned</p>
-<% } %>
+<p>Listed by <%= listing.owner.username %></p>
 ```
 
 ### Connect the Data

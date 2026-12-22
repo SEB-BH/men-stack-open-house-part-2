@@ -5,7 +5,7 @@
 
 ## About
 
-Continue the same Open House application (see [Part 1 Lesson](https://github.com/SEB-BH/men-stack-open-house-part-1) and [Part 1 Solution](https://github.com/SEB-PT-10/open-house-part-1-solution)). Connect listings to users, protect listing ownership, add favorites, embed questions and format BHD prices.
+Continue the same Open House application (see [Part 1 Lesson](https://seb-bh.github.io/men-stack-open-house-part-1/) and [Part 1 Solution](https://github.com/SEB-PT-10/open-house-part-1-solution)). Connect listings to users, protect listing ownership, add favorites, embed questions and format BHD prices.
 
 ## Content
 
