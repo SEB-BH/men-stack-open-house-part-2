@@ -80,19 +80,22 @@ In `views/listings/show.ejs`, underneath the price, add:
 <!-- Screenshot: 03-owner-actions.png — Owner viewing their own Show page with Edit and Delete buttons. -->
 <!-- Screenshot: 04-other-user-actions.png — Second signed-in user viewing the same listing without Edit/Delete. -->
 
-Try logging in as a different user - can you edit and delete a listing that doesn't belong to you?  We'll solve that problem on both the client side and server side by 1) hiding the edit and delete buttons from users who do not own the listing and 2) putting some logic in our controller which checks if the logged in user owns the listing before committing any changes to the database.
+Try logging in as a different user - can you edit and delete a listing that doesn't belong to you?  We'll solve that problem on both the client side and server side by: 
+
+1) Hiding the edit and delete buttons from users who do not own the listing
+2) Putting some logic in our controller which checks if the logged in user owns the listing before committing any changes to the database.
 
 ### Update the View
 
 On the Show page, change the condition around `.actions` from `if (user)` to:
 
 ```html
-<% if (user && listing.owner && listing.owner._id.equals(user._id)) { %>
+<% if (user && listing.owner._id.equals(user._id)) { %>
 ```
 
 Keep the action div and the closing EJS tag as they are.
 
-`user` must exist, `listing.owner` must exist, and the owner's ID must equal the signed-in user's ID. We use `equals()` because MongoDB IDs are objects and the session may contain the ID as a string.
+`user` must exist and the owner's ID must equal the signed-in user's ID. We use `equals()` because MongoDB IDs are objects and the session may contain the ID as a string.
 
 ### Optional: add a badge
 
@@ -102,7 +105,7 @@ Display a Your listing label when the user is the owner.
 <summary><strong>💡 Suggested badge</strong></summary>
 
 <p><strong>views/listings/show.ejs – after the owner information</strong></p>
-<pre><code class="language-html">&lt;% if (user &amp;&amp; listing.owner &amp;&amp; listing.owner._id.equals(user._id)) { %&gt;
+<pre><code class="language-html">&lt;% if (user &amp;&amp; listing.owner._id.equals(user._id)) { %&gt;
     &lt;p&gt;&lt;span class="badge"&gt;Your listing&lt;/span&gt;&lt;/p&gt;
 &lt;% } %&gt;</code></pre>
 
@@ -125,7 +128,7 @@ In `edit`, `update`, and `deleteListing`, add the following immediately after th
 
 ```javascript
 if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
-        return res.status(403).render('error.ejs', { message: 'Only the owner can do this.' })
+        return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
 ```
 
@@ -140,10 +143,10 @@ For example, your edit function should look like this:
 <pre><code class="language-javascript">const edit = async (req, res) =&gt; {
     const foundListing = await Listing.findById(req.params.listingId)
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
-        return res.status(403).render('error.ejs', { message: 'Only the owner can do this.' })
+        return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
     res.render('listings/edit.ejs', { foundListing })
 }</code></pre>
@@ -158,19 +161,13 @@ For example, your edit function should look like this:
 <pre><code class="language-javascript">const update = async (req, res) =&gt; {
     const foundListing = await Listing.findById(req.params.listingId)
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
-        return res.status(403).render('error.ejs', { message: 'Only the owner can do this.' })
+        return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
 
-    const listingData = {}
-    listingData.streetAddress = req.body.streetAddress
-    listingData.city = req.body.city
-    listingData.price = req.body.price
-    listingData.size = req.body.size
-    listingData.image = req.body.image || '/images/property-placeholder.svg'
-    await Listing.findByIdAndUpdate(req.params.listingId, listingData, { runValidators: true })
+    await Listing.findByIdAndUpdate(req.params.listingId, listingData)
     res.redirect(`/listings/${req.params.listingId}`)
 }</code></pre>
 
@@ -184,10 +181,10 @@ For example, your edit function should look like this:
 <pre><code class="language-javascript">const deleteListing = async (req, res) =&gt; {
     const foundListing = await Listing.findById(req.params.listingId)
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
-        return res.status(403).render('error.ejs', { message: 'Only the owner can do this.' })
+        return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
     await Listing.findByIdAndDelete(req.params.listingId)
     res.redirect('/listings')
@@ -195,17 +192,5 @@ For example, your edit function should look like this:
 
 </details>
 <br>
-
-## 🎓 You Do: Test ownership
-
-<!-- Screenshot: 05-forbidden-edit.png — Error page (403) when a signed-in second user types another owner’s Edit URL. -->
-
-- Sign in as Fatima and create a listing. Edit it.
-- Sign in as Sara and open the same listing. There should be no Edit or Delete buttons.
-- As Sara, enter Fatima's Edit URL directly. You should see an error message.
-- If using Postman, try sending a PUT or DELETE with Sara's session. Expect 403.
-- Return to Fatima's account and confirm editing and deleting still work.
-
-Authentication answers **who are you?** Authorization answers **are you allowed to do this?**
 
 Commit your work.
