@@ -124,7 +124,7 @@ Display a Your listing label when the user is the owner.
 
 The EJS condition only hides controls. We also need to check ownership on the server.
 
-In `edit`, `update`, and `deleteListing`, add the following immediately after the existing check for a missing listing. Keep the original database query in all three functions (do not populate there).
+If the user does not own the property, stop the request and display our error page.
 
 ```javascript
 if (!foundListing.owner.equals(req.session.user._id)) {
@@ -132,9 +132,7 @@ if (!foundListing.owner.equals(req.session.user._id)) {
     }
 ```
 
-If the user does not own the property, stop the request and display our error page.
-
-For example, your edit function should look like this:
+In `edit`, `update`, and `deleteListing`, add the following immediately after the existing check for a missing listing. Keep the original database query in all three functions (no need for `.populate()` because we don't need _more_ owner info than the _id).
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
