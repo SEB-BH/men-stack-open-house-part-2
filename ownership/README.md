@@ -191,4 +191,6 @@ In `edit`, `update`, and `deleteListing`, add the above immediately after the ex
 </details>
 <br>
 
+Ownership is that simple!
+
 Commit your work.
