@@ -132,7 +132,7 @@ if (!foundListing.owner.equals(req.session.user._id)) {
     }
 ```
 
-In `edit`, `update`, and `deleteListing`, add the following immediately after the existing check for a missing listing. Keep the original database query in all three functions (no need for `.populate()` because we don't need _more_ owner info than the _id).
+In `edit`, `update`, and `deleteListing`, add the above immediately after the existing check for a missing listing. Keep the original database query in all three functions (no need for `.populate()` because we don't need _more_ owner info than the _id).
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
