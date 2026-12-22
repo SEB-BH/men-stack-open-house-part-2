@@ -127,12 +127,12 @@ The EJS condition only hides controls. We also need to check ownership on the se
 In `edit`, `update`, and `deleteListing`, add the following immediately after the existing check for a missing listing. Keep the original database query in all three functions (do not populate there).
 
 ```javascript
-if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
+if (!foundListing.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
 ```
 
-If the user does not own the property, stop the request and display our error page. 403 means the user is not allowed to perform the action.
+If the user does not own the property, stop the request and display our error page.
 
 For example, your edit function should look like this:
 
@@ -145,7 +145,7 @@ For example, your edit function should look like this:
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
-    if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
+    if (!foundListing.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
     res.render('listings/edit.ejs', { foundListing })
@@ -163,7 +163,7 @@ For example, your edit function should look like this:
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
-    if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
+    if (!foundListing.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
 
@@ -183,7 +183,7 @@ For example, your edit function should look like this:
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
-    if (!foundListing.owner || !foundListing.owner.equals(req.session.user._id)) {
+    if (!foundListing.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this.' })
     }
     await Listing.findByIdAndDelete(req.params.listingId)
